@@ -40,7 +40,10 @@ JsSIP — надёжный и живой SIP-стек, но низкоуровн
 | [`webrtc-softphone-vue`](packages/vue) | Необязательные компоненты Vue 3: `SoftphoneDock`, `SimulatorPanel`, `useSoftphone()`. |
 | [`demo`](demo) | Приложение на Vite: симулятор и форма подключения к своей АТС. |
 
-В npm пакеты пока не опубликованы: подключайте репозиторий напрямую (workspaces) или копируйте `packages/core/src`.
+```sh
+npm install webrtc-softphone          # движок
+npm install webrtc-softphone-vue      # необязательный док на Vue 3 (нужен vue 3.4+)
+```
 
 ## Быстрый старт
 

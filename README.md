@@ -7,6 +7,7 @@ tested Asterisk recipe.
 **[Live demo](https://itikhomi.github.io/webrtc-softphone/)** (simulator, no PBX) · [Русская версия](README.ru.md) · [Asterisk recipe](docs/asterisk.md) · [Troubleshooting](docs/troubleshooting.md)
 
 [![CI](https://github.com/itikhomi/webrtc-softphone/actions/workflows/ci.yml/badge.svg)](https://github.com/itikhomi/webrtc-softphone/actions/workflows/ci.yml)
+[![npm](https://img.shields.io/npm/v/webrtc-softphone.svg)](https://www.npmjs.com/package/webrtc-softphone)
 [![License: 0BSD](https://img.shields.io/badge/license-0BSD-blue.svg)](LICENSE)
 
 ![The dock during an echo-test call on the simulator: hold, mute, transfer, devices, levels and call quality](docs/images/demo.png)
@@ -42,7 +43,10 @@ the hard parts are not in SIP at all — they are in the browser and the network
 | [`webrtc-softphone-vue`](packages/vue) | Optional Vue 3 components: `SoftphoneDock`, `SimulatorPanel`, `useSoftphone()`. |
 | [`demo`](demo) | Vite app on the simulator, with a form to connect to your own PBX. |
 
-The packages are not published to npm yet; use the repository directly (workspaces) or copy `packages/core/src`.
+```sh
+npm install webrtc-softphone          # the engine
+npm install webrtc-softphone-vue      # optional Vue 3 dock (needs vue 3.4+)
+```
 
 ## Quick start
 

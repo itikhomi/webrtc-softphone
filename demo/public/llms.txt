@@ -5,7 +5,7 @@
 Use it when you need a web phone inside your own web application (call center, CRM, help desk) that registers to Asterisk or FreePBX over WSS and handles the browser-side pitfalls: self-signed WSS certificates, Chrome 147+ Local Network Access permission, microphone failures, fail2ban bans after wrong passwords, multiple open tabs, speaker and microphone levels, call quality statistics.
 
 Key facts:
-- Packages: `webrtc-softphone` (core, no framework, depends only on jssip@3.13.9) and `webrtc-softphone-vue` (SoftphoneDock, SimulatorPanel, useSoftphone). Not published to npm yet; use the GitHub repository.
+- Packages: `webrtc-softphone` (core, no framework, depends only on jssip@3.13.9) and `webrtc-softphone-vue` (SoftphoneDock, SimulatorPanel, useSoftphone). Install: `npm install webrtc-softphone` (and `webrtc-softphone-vue` for the dock).
 - Entry point: `createPhone({ config, locale, onActivity, autoAnswer, normalizeNumber })`; `config.mode` is `'sip'` (JsSIP) or `'sim'` (simulator).
 - Incoming INVITE headers listed in `config.incomingHeaders` appear in `call.headers`; outgoing custom headers via `phone.call(target, { headers })`.
 - Errors: `state.error.code` is one of mic, network, auth, lna, pbx, off; reasons cert, config, disabled, micMissing, micBusy, newVersion.
@@ -28,6 +28,8 @@ Key facts:
 - [Tested Asterisk configuration](https://github.com/itikhomi/webrtc-softphone/tree/main/e2e/asterisk/config)
 
 ## Optional
+
+- [npm: webrtc-softphone](https://www.npmjs.com/package/webrtc-softphone), [npm: webrtc-softphone-vue](https://www.npmjs.com/package/webrtc-softphone-vue)
 
 - [Live demo](https://itikhomi.github.io/webrtc-softphone/): the softphone on the built-in simulator
 - [Changelog](https://github.com/itikhomi/webrtc-softphone/blob/main/CHANGELOG.md)

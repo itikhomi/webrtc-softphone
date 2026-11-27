@@ -7,7 +7,7 @@ All notable changes to this project are documented here. The format follows
 
 ## [0.1.0] — 2026-11-27
 
-First public release.
+First public release, published to npm as `webrtc-softphone` and `webrtc-softphone-vue`.
 
 ### Added
 

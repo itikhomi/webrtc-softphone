@@ -89,8 +89,7 @@
         <li>Library-agnostic interface, English and Russian messages.</li>
       </ul>
       <h3>Quick start</h3>
-      <pre><code>npm install
-npm run dev
+      <pre><code>npm install webrtc-softphone
 
 import { createPhone } from 'webrtc-softphone'
 const phone = createPhone({ config: { mode: 'sip', wsUri: 'wss://pbx.example.com:8089/ws', sipUri: 'sip:1001@pbx.example.com', password } })
@@ -99,6 +98,7 @@ await phone.call('1002')</code></pre>
       <h3>Links</h3>
       <ul>
         <li><a href="https://github.com/itikhomi/webrtc-softphone">Source code on GitHub</a></li>
+        <li><a href="https://www.npmjs.com/package/webrtc-softphone">webrtc-softphone on npm</a> and <a href="https://www.npmjs.com/package/webrtc-softphone-vue">webrtc-softphone-vue</a></li>
         <li><a href="https://github.com/itikhomi/webrtc-softphone#api">API reference</a></li>
         <li><a href="https://github.com/itikhomi/webrtc-softphone/blob/main/docs/asterisk.md">Asterisk PJSIP WebRTC recipe</a></li>
         <li><a href="https://github.com/itikhomi/webrtc-softphone/blob/main/docs/troubleshooting.md">Troubleshooting: WSS certificate, Local Network Access, microphone, fail2ban</a></li>

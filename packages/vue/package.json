@@ -43,7 +43,8 @@
     "src"
   ],
   "scripts": {
-    "build": "vite build"
+    "build": "vite build",
+    "prepublishOnly": "vite build"
   },
   "peerDependencies": {
     "vue": "^3.4.0",
