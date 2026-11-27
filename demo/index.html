@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>webrtc-softphone — open-source browser SIP softphone for Asterisk (JsSIP, WebRTC, Vue 3)</title>
+    <meta
+      name="description"
+      content="Free, open-source (0BSD) browser softphone for Asterisk and other SIP-over-WebSocket PBXs: a framework-free JavaScript engine on JsSIP, an in-browser simulator, a Vue 3 dock, blind and attended transfer, WSS certificate and Chrome Local Network Access diagnostics. Try the live demo without a PBX."
+    />
+    <meta
+      name="keywords"
+      content="softphone, web softphone, browser softphone, WebRTC softphone, SIP client, SIP over WebSocket, JsSIP, Asterisk WebRTC, PJSIP, FreePBX, VoIP, web phone, call center, WSS, DTMF, call transfer, attended transfer, Vue 3, JavaScript, open source"
+    />
+    <meta name="author" content="itikhomi" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#2f6fde" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="canonical" href="https://itikhomi.github.io/webrtc-softphone/" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="text/plain" title="Summary for AI agents" href="./llms.txt" />
+    <link rel="sitemap" type="application/xml" href="./sitemap.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="webrtc-softphone" />
+    <meta property="og:title" content="webrtc-softphone — browser SIP softphone for Asterisk" />
+    <meta
+      property="og:description"
+      content="Open-source WebRTC softphone engine on JsSIP with an in-browser simulator and a Vue 3 dock. Live demo, no PBX needed."
+    />
+    <meta property="og:url" content="https://itikhomi.github.io/webrtc-softphone/" />
+    <meta property="og:image" content="https://itikhomi.github.io/webrtc-softphone/og.png" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="720" />
+    <meta property="og:image:alt" content="The softphone dock during an echo-test call: hold, mute, transfer, devices, levels and call quality" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="ru_RU" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="webrtc-softphone — browser SIP softphone for Asterisk" />
+    <meta name="twitter:description" content="Open-source WebRTC softphone engine on JsSIP with an in-browser simulator and a Vue 3 dock." />
+    <meta name="twitter:image" content="https://itikhomi.github.io/webrtc-softphone/og.png" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareSourceCode",
+        "name": "webrtc-softphone",
+        "description": "Open-source browser softphone for Asterisk and other SIP-over-WebSocket PBXs: framework-free JavaScript engine on JsSIP 3.13.9, in-browser simulator, Vue 3 dock, blind and attended transfer, diagnostics for WSS certificates, Chrome Local Network Access and microphone failures.",
+        "url": "https://itikhomi.github.io/webrtc-softphone/",
+        "codeRepository": "https://github.com/itikhomi/webrtc-softphone",
+        "programmingLanguage": ["JavaScript", "Vue"],
+        "runtimePlatform": "Web browser (Chromium: Chrome, Edge)",
+        "license": "https://opensource.org/license/0bsd",
+        "keywords": "softphone, WebRTC, SIP, JsSIP, Asterisk, PJSIP, VoIP, web phone, call center, Vue 3",
+        "author": { "@type": "Person", "name": "itikhomi", "url": "https://github.com/itikhomi" },
+        "image": "https://itikhomi.github.io/webrtc-softphone/og.png",
+        "isAccessibleForFree": true,
+        "inLanguage": ["en", "ru"]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <h1>webrtc-softphone</h1>
+      <p>Open-source browser SIP softphone for Asterisk and other SIP-over-WebSocket PBXs. This page runs on the built-in simulator — no PBX needed.</p>
+    </header>
+    <div id="app"></div>
+
+    <!-- Plain HTML (readable without JavaScript, for search engines and AI agents) -->
+    <article class="about" id="about">
+      <h2>webrtc-softphone: a browser SIP softphone for Asterisk</h2>
+      <p>
+        <strong>webrtc-softphone</strong> is a free, open-source (0BSD) softphone that runs in the browser and talks to
+        Asterisk, FreePBX and other PBXs over SIP on WebSocket (WSS) with WebRTC audio. It is a framework-free
+        JavaScript engine on top of <a href="https://jssip.net/">JsSIP</a> 3.13.9, an in-browser simulator for
+        development without a PBX, an optional Vue 3 dock, and a tested Asterisk PJSIP recipe. This page is a live
+        demo on the simulator: turn the softphone on, press “Ring me”, dial <code>*43</code> for an echo test.
+      </p>
+      <h3>Features</h3>
+      <ul>
+        <li>Register, call, answer, hang up, hold, mute, DTMF (RFC 2833 or SIP INFO), blind and attended transfer.</li>
+        <li>No fail2ban bans: a registration rejected with 401/403/407 is never retried.</li>
+        <li>Diagnostics for self-signed WSS certificates, Chrome 147+ Local Network Access and microphone failures.</li>
+        <li>One browser tab owns the phone (Web Locks, BroadcastChannel), with “move here”.</li>
+        <li>Speaker volume up to 200% and microphone sensitivity through WebAudio; device switching during a call.</li>
+        <li>Call quality from getStats without phone numbers or IP addresses.</li>
+        <li>Custom SIP headers both ways (for example, a call key from the dialplan for a CRM).</li>
+        <li>Simulator engine with the same API: ring yourself, outcomes, echo audio, simulated faults.</li>
+        <li>Library-agnostic interface, English and Russian messages.</li>
+      </ul>
+      <h3>Quick start</h3>
+      <pre><code>npm install
+npm run dev
+
+import { createPhone } from 'webrtc-softphone'
+const phone = createPhone({ config: { mode: 'sip', wsUri: 'wss://pbx.example.com:8089/ws', sipUri: 'sip:1001@pbx.example.com', password } })
+await phone.register()
+await phone.call('1002')</code></pre>
+      <h3>Links</h3>
+      <ul>
+        <li><a href="https://github.com/itikhomi/webrtc-softphone">Source code on GitHub</a></li>
+        <li><a href="https://github.com/itikhomi/webrtc-softphone#api">API reference</a></li>
+        <li><a href="https://github.com/itikhomi/webrtc-softphone/blob/main/docs/asterisk.md">Asterisk PJSIP WebRTC recipe</a></li>
+        <li><a href="https://github.com/itikhomi/webrtc-softphone/blob/main/docs/troubleshooting.md">Troubleshooting: WSS certificate, Local Network Access, microphone, fail2ban</a></li>
+        <li><a href="https://github.com/itikhomi/webrtc-softphone/blob/main/README.ru.md">Документация на русском</a></li>
+      </ul>
+    </article>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

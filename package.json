@@ -1,0 +1,44 @@
+{
+  "name": "webrtc-softphone-monorepo",
+  "private": true,
+  "license": "0BSD",
+  "author": "itikhomi",
+  "homepage": "https://github.com/itikhomi/webrtc-softphone#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/itikhomi/webrtc-softphone.git"
+  },
+  "bugs": {
+    "url": "https://github.com/itikhomi/webrtc-softphone/issues"
+  },
+  "type": "module",
+  "workspaces": [
+    "packages/core",
+    "packages/vue",
+    "demo"
+  ],
+  "scripts": {
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "build": "npm run build -w webrtc-softphone-vue && npm run build -w webrtc-softphone-demo",
+    "dev": "npm run dev -w webrtc-softphone-demo --",
+    "e2e": "playwright test -c e2e/playwright.config.js"
+  },
+  "engines": {
+    "node": "^22.13.0 || ^24.0.0 || >=26.0.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.1",
+    "@vitejs/plugin-vue": "^6.0.11",
+    "@vue/test-utils": "^2.6.0",
+    "eslint": "^10.15.0",
+    "eslint-plugin-vue": "^10.12.1",
+    "globals": "^17.14.0",
+    "happy-dom": "^21.0.4",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2",
+    "vue": "^3.5.46"
+  }
+}

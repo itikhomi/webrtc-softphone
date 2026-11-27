@@ -1,0 +1,33 @@
+# webrtc-softphone
+
+> Free, open-source (0BSD) browser softphone for Asterisk and other SIP-over-WebSocket PBXs. A framework-free JavaScript engine on top of JsSIP 3.13.9 with a library-agnostic API (register, call, answer, hangup, hold, mute, sendDtmf, blindTransfer, attendedTransfer, setInputDevice, setOutputDevice, events), an in-browser simulator engine for development without a PBX, an optional Vue 3 dock, and a tested Asterisk PJSIP WebRTC recipe.
+
+Use it when you need a web phone inside your own web application (call center, CRM, help desk) that registers to Asterisk or FreePBX over WSS and handles the browser-side pitfalls: self-signed WSS certificates, Chrome 147+ Local Network Access permission, microphone failures, fail2ban bans after wrong passwords, multiple open tabs, speaker and microphone levels, call quality statistics.
+
+Key facts:
+- Packages: `webrtc-softphone` (core, no framework, depends only on jssip@3.13.9) and `webrtc-softphone-vue` (SoftphoneDock, SimulatorPanel, useSoftphone). Not published to npm yet; use the GitHub repository.
+- Entry point: `createPhone({ config, locale, onActivity, autoAnswer, normalizeNumber })`; `config.mode` is `'sip'` (JsSIP) or `'sim'` (simulator).
+- Incoming INVITE headers listed in `config.incomingHeaders` appear in `call.headers`; outgoing custom headers via `phone.call(target, { headers })`.
+- Errors: `state.error.code` is one of mic, network, auth, lna, pbx, off; reasons cert, config, disabled, micMissing, micBusy, newVersion.
+- Tested on Chromium-based browsers (Chrome, Edge) against Asterisk 22 LTS (end-to-end tests in Docker: echo test, calls between browsers, blind and attended transfer).
+- Messages in English and Russian.
+
+## Docs
+
+- [README and API reference](https://github.com/itikhomi/webrtc-softphone/blob/main/README.md): options, config, methods, state, events, error codes
+- [Asterisk recipe](https://github.com/itikhomi/webrtc-softphone/blob/main/docs/asterisk.md): http.conf WSS and certificates, pjsip.conf WebRTC endpoint, rtp.conf, dialplan pre-dial headers, transfers, fail2ban, browser policies, FreePBX notes
+- [Troubleshooting](https://github.com/itikhomi/webrtc-softphone/blob/main/docs/troubleshooting.md): symptoms, causes and fixes
+- [Security notes](https://github.com/itikhomi/webrtc-softphone/blob/main/SECURITY.md)
+- [Русская документация](https://github.com/itikhomi/webrtc-softphone/blob/main/README.ru.md)
+
+## Source
+
+- [Repository](https://github.com/itikhomi/webrtc-softphone)
+- [Core engine](https://github.com/itikhomi/webrtc-softphone/tree/main/packages/core/src)
+- [Vue components](https://github.com/itikhomi/webrtc-softphone/tree/main/packages/vue/src)
+- [Tested Asterisk configuration](https://github.com/itikhomi/webrtc-softphone/tree/main/e2e/asterisk/config)
+
+## Optional
+
+- [Live demo](https://itikhomi.github.io/webrtc-softphone/): the softphone on the built-in simulator
+- [Changelog](https://github.com/itikhomi/webrtc-softphone/blob/main/CHANGELOG.md)

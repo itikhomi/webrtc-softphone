@@ -1,0 +1,52 @@
+{
+  "name": "webrtc-softphone-vue",
+  "version": "0.1.0",
+  "description": "Vue 3 dock for webrtc-softphone: incoming call, call controls, keypad, transfer, devices, levels, call quality, error help.",
+  "keywords": [
+    "softphone",
+    "webrtc",
+    "sip",
+    "sip-client",
+    "jssip",
+    "asterisk",
+    "vue",
+    "vue3",
+    "vue-component"
+  ],
+  "license": "0BSD",
+  "author": "itikhomi",
+  "homepage": "https://github.com/itikhomi/webrtc-softphone#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/itikhomi/webrtc-softphone.git",
+    "directory": "packages/vue"
+  },
+  "bugs": {
+    "url": "https://github.com/itikhomi/webrtc-softphone/issues"
+  },
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js"
+    },
+    "./style.css": "./dist/style.css",
+    "./src": "./src/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "scripts": {
+    "build": "vite build"
+  },
+  "peerDependencies": {
+    "vue": "^3.4.0",
+    "webrtc-softphone": "^0.1.0"
+  }
+}

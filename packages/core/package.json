@@ -1,0 +1,47 @@
+{
+  "name": "webrtc-softphone",
+  "version": "0.1.0",
+  "description": "Framework-free browser softphone engine for Asterisk and other SIP-over-WebSocket PBXs: JsSIP adapter, in-browser simulator, single-tab lock, audio levels, diagnostics.",
+  "keywords": [
+    "softphone",
+    "webrtc",
+    "sip",
+    "sip-client",
+    "jssip",
+    "asterisk",
+    "pjsip",
+    "freepbx",
+    "voip",
+    "web-phone",
+    "browser-phone",
+    "call-center",
+    "wss",
+    "dtmf",
+    "call-transfer"
+  ],
+  "license": "0BSD",
+  "author": "itikhomi",
+  "homepage": "https://github.com/itikhomi/webrtc-softphone#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/itikhomi/webrtc-softphone.git",
+    "directory": "packages/core"
+  },
+  "bugs": {
+    "url": "https://github.com/itikhomi/webrtc-softphone/issues"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.js",
+    "./i18n/en": "./src/i18n/en.js",
+    "./i18n/ru": "./src/i18n/ru.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src"
+  ],
+  "dependencies": {
+    "jssip": "3.13.9"
+  }
+}

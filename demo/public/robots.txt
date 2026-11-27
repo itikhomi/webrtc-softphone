@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://itikhomi.github.io/webrtc-softphone/sitemap.xml

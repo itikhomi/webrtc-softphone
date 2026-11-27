@@ -1,0 +1,33 @@
+# Test PBX for the end-to-end tests: Asterisk 22 with three WebRTC extensions (1001–1003) and an echo test (*43).
+#   docker compose -f e2e/asterisk/docker-compose.yml up -d --build --wait
+#   E2E_ASTERISK=1 npm run e2e
+# All ports are published on 127.0.0.1 only. The SIP password comes from SIP_PASSWORD (default below — test only).
+# ASTERISK_IMAGE lets you reuse an Asterisk image you already have (it must contain /usr/sbin/asterisk, openssl and an
+# `asterisk` user); do not combine it with --build, or compose will re-tag that image with this build.
+name: webrtc-softphone-e2e
+
+services:
+  asterisk:
+    image: ${ASTERISK_IMAGE:-webrtc-softphone/asterisk:22}
+    build:
+      context: .
+      dockerfile: Dockerfile
+    # Asterisk puts its host name into From of requests to the browser; JsSIP drops messages whose From host is not a
+    # valid host name (a container ID like 4a1b2c… starts with a digit). See docs/troubleshooting.md.
+    hostname: pbx
+    entrypoint: ["/bin/sh", "/opt/pbx/entrypoint.sh"]
+    environment:
+      SIP_PASSWORD: ${SIP_PASSWORD:-e2e-test-password}
+    ports:
+      - "127.0.0.1:18088:8088" # SIP over WS:  ws://127.0.0.1:18088/ws
+      - "127.0.0.1:18089:8089" # SIP over WSS: wss://127.0.0.1:18089/ws (self-signed certificate)
+      - "127.0.0.1:20000-20049:20000-20049/udp" # RTP
+    volumes:
+      - ./config:/opt/pbx/config:ro
+      - ./entrypoint.sh:/opt/pbx/entrypoint.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "asterisk -rx 'pjsip show transports' | grep -q transport-ws"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+      start_period: 5s

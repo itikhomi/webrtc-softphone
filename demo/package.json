@@ -1,0 +1,17 @@
+{
+  "name": "webrtc-softphone-demo",
+  "version": "0.1.0",
+  "private": true,
+  "license": "0BSD",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "vue": "^3.5.0",
+    "webrtc-softphone": "0.1.0",
+    "webrtc-softphone-vue": "0.1.0"
+  }
+}
